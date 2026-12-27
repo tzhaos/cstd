@@ -1,0 +1,14 @@
+/build/
+build/
+/dist/
+/.xmake*/
+.xmake/
+.codex-runs/
+*.log
+*.pdb
+*.obj
+*.ifc
+*.ilk
+*.exe
+*.lib
+*.dll

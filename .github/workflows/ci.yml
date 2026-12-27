@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout cstd
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Setup Xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Configure (Release)
+        shell: pwsh
+        run: xmake f -p windows -a x64 -m release -y
+
+      - name: Build cstd_smoke & cstd_smoke_bin (/W4 /permissive-)
+        shell: pwsh
+        run: |
+          xmake build cstd_smoke
+          xmake build cstd_smoke_bin
+
+      - name: Run smoke test
+        shell: pwsh
+        run: xmake run cstd_smoke_bin
